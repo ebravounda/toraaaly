@@ -336,7 +336,9 @@ function progress(): array
 function photo_url(array $s): string
 {
     if ($s['photo'] === '' || !is_file(UPLOAD_DIR . '/' . $s['photo'])) {
-        return '';
+        // Foto por defecto incluida en el sitio (se puede reemplazar desde el panel)
+        $default = 'assets/img/sergio.jpg';
+        return is_file(APP_ROOT . '/' . $default) ? $default . '?v=' . filemtime(APP_ROOT . '/' . $default) : '';
     }
     return 'uploads/' . rawurlencode($s['photo']) . '?v=' . filemtime(UPLOAD_DIR . '/' . $s['photo']);
 }

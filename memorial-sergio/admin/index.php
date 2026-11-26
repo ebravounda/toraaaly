@@ -361,13 +361,13 @@ $tab = in_array($_GET['tab'] ?? '', ['updates', 'donations', 'settings'], true) 
               <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
               <button name="action" value="photo_upload" class="btn btn-small">Subir foto</button>
             </form>
-            <?php if ($photo): ?>
-              <form method="post" onsubmit="return confirm('¿Quitar la foto?')">
+            <?php if ($s['photo'] !== ''): ?>
+              <form method="post" onsubmit="return confirm('¿Quitar la foto subida y volver a la original?')">
                 <input type="hidden" name="csrf" value="<?= e($csrf) ?>">
-                <button name="action" value="photo_delete" class="link danger">Quitar foto</button>
+                <button name="action" value="photo_delete" class="link danger">Volver a la foto original</button>
               </form>
             <?php endif; ?>
-            <p class="hint">Se mostrará en un círculo; mejor una foto vertical o cuadrada con la cara centrada.</p>
+            <p class="hint">Se mostrará en un círculo; mejor una foto cuadrada con la cara centrada. Si no subes ninguna, se usa la foto incluida en la web.</p>
           </div>
         </div>
       </section>
